@@ -1,0 +1,240 @@
+{
+  "random": {
+    "episodes": 500,
+    "success_rate": 0.404,
+    "collision_rate": 0.436,
+    "timeout_rate": 0.16,
+    "mean_reward": -2.2937999999999996
+  },
+  "shortest_path": {
+    "episodes": 500,
+    "success_rate": 1.0,
+    "collision_rate": 0.0,
+    "timeout_rate": 0.0,
+    "mean_reward": 10.2222
+  },
+  "summary": {
+    "dqn": {
+      "success_rate": {
+        "mean": 0.9501999999999999,
+        "std": 0.016314955647435188,
+        "min": 0.926,
+        "max": 0.978
+      },
+      "collision_rate": {
+        "mean": 0.03400000000000001,
+        "std": 0.01605545943838973,
+        "min": 0.014,
+        "max": 0.07
+      },
+      "timeout_rate": {
+        "mean": 0.0158,
+        "std": 0.010261037417770626,
+        "min": 0.004,
+        "max": 0.034
+      },
+      "mean_reward": {
+        "mean": 9.297920000000001,
+        "std": 0.3157575047053951,
+        "min": 8.7466,
+        "max": 9.8092
+      }
+    },
+    "double_dqn": {
+      "success_rate": {
+        "mean": 0.9475999999999999,
+        "std": 0.019363195328595238,
+        "min": 0.908,
+        "max": 0.968
+      },
+      "collision_rate": {
+        "mean": 0.027199999999999995,
+        "std": 0.016060994849496576,
+        "min": 0.0,
+        "max": 0.046
+      },
+      "timeout_rate": {
+        "mean": 0.0252,
+        "std": 0.022275048322681096,
+        "min": 0.004,
+        "max": 0.07
+      },
+      "mean_reward": {
+        "mean": 9.29146,
+        "std": 0.32061425836457547,
+        "min": 8.7166,
+        "max": 9.656
+      }
+    }
+  },
+  "double_dqn_minus_dqn": {
+    "mean": -0.0026000000000000025,
+    "std": 0.022212108809786076
+  },
+  "runs": {
+    "dqn": [
+      {
+        "seed": 0,
+        "episodes": 500,
+        "success_rate": 0.938,
+        "collision_rate": 0.042,
+        "timeout_rate": 0.02,
+        "mean_reward": 9.0742
+      },
+      {
+        "seed": 2000,
+        "episodes": 500,
+        "success_rate": 0.96,
+        "collision_rate": 0.014,
+        "timeout_rate": 0.026,
+        "mean_reward": 9.545599999999999
+      },
+      {
+        "seed": 4000,
+        "episodes": 500,
+        "success_rate": 0.94,
+        "collision_rate": 0.044,
+        "timeout_rate": 0.016,
+        "mean_reward": 9.0956
+      },
+      {
+        "seed": 6000,
+        "episodes": 500,
+        "success_rate": 0.964,
+        "collision_rate": 0.028,
+        "timeout_rate": 0.008,
+        "mean_reward": 9.539399999999999
+      },
+      {
+        "seed": 8000,
+        "episodes": 500,
+        "success_rate": 0.936,
+        "collision_rate": 0.038,
+        "timeout_rate": 0.026,
+        "mean_reward": 9.0652
+      },
+      {
+        "seed": 12000,
+        "episodes": 500,
+        "success_rate": 0.96,
+        "collision_rate": 0.03,
+        "timeout_rate": 0.01,
+        "mean_reward": 9.4668
+      },
+      {
+        "seed": 14000,
+        "episodes": 500,
+        "success_rate": 0.978,
+        "collision_rate": 0.016,
+        "timeout_rate": 0.006,
+        "mean_reward": 9.8092
+      },
+      {
+        "seed": 16000,
+        "episodes": 500,
+        "success_rate": 0.926,
+        "collision_rate": 0.07,
+        "timeout_rate": 0.004,
+        "mean_reward": 8.7466
+      },
+      {
+        "seed": 18000,
+        "episodes": 500,
+        "success_rate": 0.94,
+        "collision_rate": 0.026,
+        "timeout_rate": 0.034,
+        "mean_reward": 9.1808
+      },
+      {
+        "seed": 20000,
+        "episodes": 500,
+        "success_rate": 0.96,
+        "collision_rate": 0.032,
+        "timeout_rate": 0.008,
+        "mean_reward": 9.4558
+      }
+    ],
+    "double_dqn": [
+      {
+        "seed": 0,
+        "episodes": 500,
+        "success_rate": 0.962,
+        "collision_rate": 0.03,
+        "timeout_rate": 0.008,
+        "mean_reward": 9.5002
+      },
+      {
+        "seed": 2000,
+        "episodes": 500,
+        "success_rate": 0.96,
+        "collision_rate": 0.0,
+        "timeout_rate": 0.04,
+        "mean_reward": 9.610199999999999
+      },
+      {
+        "seed": 4000,
+        "episodes": 500,
+        "success_rate": 0.922,
+        "collision_rate": 0.034,
+        "timeout_rate": 0.044,
+        "mean_reward": 8.8678
+      },
+      {
+        "seed": 6000,
+        "episodes": 500,
+        "success_rate": 0.966,
+        "collision_rate": 0.03,
+        "timeout_rate": 0.004,
+        "mean_reward": 9.5576
+      },
+      {
+        "seed": 8000,
+        "episodes": 500,
+        "success_rate": 0.968,
+        "collision_rate": 0.016,
+        "timeout_rate": 0.016,
+        "mean_reward": 9.656
+      },
+      {
+        "seed": 12000,
+        "episodes": 500,
+        "success_rate": 0.952,
+        "collision_rate": 0.006,
+        "timeout_rate": 0.042,
+        "mean_reward": 9.461200000000002
+      },
+      {
+        "seed": 14000,
+        "episodes": 500,
+        "success_rate": 0.946,
+        "collision_rate": 0.044,
+        "timeout_rate": 0.01,
+        "mean_reward": 9.1866
+      },
+      {
+        "seed": 16000,
+        "episodes": 500,
+        "success_rate": 0.944,
+        "collision_rate": 0.044,
+        "timeout_rate": 0.012,
+        "mean_reward": 9.153799999999999
+      },
+      {
+        "seed": 18000,
+        "episodes": 500,
+        "success_rate": 0.908,
+        "collision_rate": 0.022,
+        "timeout_rate": 0.07,
+        "mean_reward": 8.7166
+      },
+      {
+        "seed": 20000,
+        "episodes": 500,
+        "success_rate": 0.948,
+        "collision_rate": 0.046,
+        "timeout_rate": 0.006,
+        "mean_reward": 9.2046
+      }
+    ]
+  }
+}
