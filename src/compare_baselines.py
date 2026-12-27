@@ -1,5 +1,6 @@
 import argparse
 import json
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +13,8 @@ from .model import encode_observation, load_model
 def evaluate_policy(policy, episodes: int = 500, seed_offset: int = 10_000):
     env = NPCGridWorld()
     successes = 0
+    collisions = 0
+    timeouts = 0
     rewards = []
     for episode in range(episodes):
         raw_state, _ = env.reset(seed=seed_offset + episode)
@@ -26,10 +29,14 @@ def evaluate_policy(policy, episodes: int = 500, seed_offset: int = 10_000):
             total_reward += reward
             if done:
                 successes += int(info["success"])
+                collisions += int(terminated and not info["success"])
+                timeouts += int(truncated)
         rewards.append(total_reward)
     return {
         "episodes": episodes,
         "success_rate": successes / episodes,
+        "collision_rate": collisions / episodes,
+        "timeout_rate": timeouts / episodes,
         "mean_reward": float(np.mean(rewards)),
     }
 
@@ -37,6 +44,23 @@ def evaluate_policy(policy, episodes: int = 500, seed_offset: int = 10_000):
 def random_policy(seed: int = 42):
     rng = np.random.default_rng(seed)
     return lambda state, env: rng.integers(env.action_space.n)
+
+
+def shortest_path_policy(state, env):
+    # breadth-first search from the target, so each cell knows its best next move
+    target, obstacle, agent = map(tuple, (env.target, env.obstacle, env.agent))
+    moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+    best_action = {target: 0}
+    queue = deque([target])
+    while queue:
+        row, col = queue.popleft()
+        for action, (d_row, d_col) in enumerate(moves):
+            cell = (row - d_row, col - d_col)
+            inside = 0 <= cell[0] < env.size and 0 <= cell[1] < env.size
+            if inside and cell != obstacle and cell not in best_action:
+                best_action[cell] = action
+                queue.append(cell)
+    return best_action[agent]
 
 
 def greedy_model_policy(model_path: str):
@@ -52,6 +76,7 @@ def greedy_model_policy(model_path: str):
 def compare(double_dqn_model: str, dqn_model: str, episodes: int = 500):
     results = {
         "random": evaluate_policy(random_policy(), episodes),
+        "shortest_path": evaluate_policy(shortest_path_policy, episodes),
         "dqn": evaluate_policy(greedy_model_policy(dqn_model), episodes),
         "double_dqn": evaluate_policy(greedy_model_policy(double_dqn_model), episodes),
     }
